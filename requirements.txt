@@ -1,0 +1,28 @@
+# ── API server ────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+python-multipart>=0.0.9
+
+# ── PDF processing ────────────────────────────────────────
+# PyMuPDF ships fitz — installing pymupdf is enough,
+# but listing both names avoids confusion.
+# pip will resolve them to the same wheel.
+pymupdf>=1.24.0          # provides: import fitz
+pymupdf4llm>=0.0.17      # markdown extraction helper on top of fitz
+
+# ── LLM + tools ───────────────────────────────────────────
+langchain-core>=0.2.0          # base primitives (messages, runnables, tools)
+langchain-ollama>=0.1.0        # ChatOllama
+langchain-community>=0.2.0     # community tools (e.g. search, shell, etc.)
+
+# Use EITHER langchain (simple chains) OR langgraph (stateful agents).
+# See notes below — uncomment what you need.
+
+# Option A — LangChain only (good for simple tool-calling chains):
+langchain>=0.2.0
+
+# Option B — LangGraph (uncomment when you need a proper agent loop):
+# langgraph>=0.1.0
+
+# ── Optional but recommended ──────────────────────────────
+python-dotenv>=1.0.0     # load .env for API keys / config
